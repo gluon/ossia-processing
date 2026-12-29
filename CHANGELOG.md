@@ -4,6 +4,16 @@ Every notable change of this library. Format:
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions:
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-29
+
+Nothing changes in what the library does.
+
+### Added
+
+- The reference of the Java classes, in `reference/index.html`.
+- The sources of the Java classes, in `src/`.
+- `ossia.pdex`, which Processing opens to install the library.
+
 ## [0.1.0] - 2026-12-29
 
 The first version.

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>ossia for Processing</title></head>
+<body>
+<p>The parameters of a Processing sketch over OSCQuery: the Java bindings of libossia.</p>
+<p>A sketch needs four classes:</p>
+<ol>
+<li>{@link io.ossia.OscQueryServer} answers the clients, on an OSC port and an HTTP and WebSocket port;</li>
+<li>{@link io.ossia.Device} is the sketch as the clients see it, with its name;</li>
+<li>{@link io.ossia.Node} is an address: <code>device.getRootNode().create("/circle/radius", "float", 0.0, 200.0)</code> makes a parameter there;</li>
+<li>{@link io.ossia.Parameter} is the value: <code>getFloat()</code> and its likes read it, <code>push()</code> changes it and tells the clients.</li>
+</ol>
+<p>Create them in <code>setup()</code>, keep the server and the device in variables of the sketch, and read the values in <code>draw()</code>.</p>
+<p>The guide, with the types and the examples: <a href="https://github.com/gluon/ossia-processing">github.com/gluon/ossia-processing</a>.</p>
+</body></html>

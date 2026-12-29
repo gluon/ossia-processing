@@ -15,8 +15,8 @@ of [libossia](https://github.com/ossia/libossia).
 Processing 4, on macOS 15 or later (Apple Silicon and Intel), Windows x64, Linux
 x64 and arm64.
 
-1. Download `ossia.zip` from the
-   [releases](https://github.com/gluon/ossia-processing/releases) and unzip it: you get a folder named `ossia`.
+1. Download [ossia.zip](https://github.com/gluon/ossia-processing/releases/latest/download/ossia.zip)
+   and unzip it: you get a folder named `ossia`.
 2. Move it into the `libraries` folder of your sketchbook (its place is in
    Processing's preferences), and restart Processing.
 3. Open **File > Examples > Contributed Libraries > ossia > Circle** and run it.
@@ -62,7 +62,8 @@ void draw() {
 
 `setAccessMode(AccessMode.GET)` publishes a parameter as read-only.
 `setBoundingMode(BoundingMode.CLIP)` publishes that values are held within the
-range. The example **Shape** shows each type.
+range. The example **Shape** shows each type. The classes and their methods are in
+`reference/index.html`, in the folder of the library.
 
 ## Examples
 
@@ -93,8 +94,12 @@ sets finely, a double click gives the first value again, `h` hides the panel.
 - What a client writes reaches the other clients, and never comes back to it.
 - A client receives the values of the addresses it asked for, and only those.
 - A parameter published as read-only cannot be written by a client.
+- Create the parameters in `setup()` and keep them: taking one away with
+  `removeParameter()` while a client writes to it may crash the sketch.
 
 ## Tried
+
+Version 0.1.1, 29 December 2026, with Processing 4.5.8. No other library is needed.
 
 | | |
 |---|---|
@@ -103,10 +108,12 @@ sets finely, a double click gives the first value again, `h` hides the panel.
 | Windows x64, Linux arm64 | the library loads, publishes a parameter and receives a value; not tried in Processing |
 | macOS, Intel | built, not run |
 
+Keywords: OSCQuery, OSC, network, remote control, parameters, live.
+
 ## License
 
 LGPL-3.0, as libossia: see [LICENSE](LICENSE) and the GPL it refers to, [LICENSE-GPL-3.txt](LICENSE-GPL-3.txt). `SOURCE.txt` names the source of
-the compiled library. JNA 5.17.0, carried in `library/jna.jar`, is under LGPL-2.1
+the compiled library, and `src/` holds its Java classes. JNA 5.17.0, carried in `library/jna.jar`, is under LGPL-2.1
 or Apache-2.0. The examples are MIT: see
 [LICENSE-examples.txt](LICENSE-examples.txt). Copyright of the examples and of the
 packaging: 2026 CNRS. Author: Julien Bayle, [PRISM](https://www.prism.cnrs.fr/).
