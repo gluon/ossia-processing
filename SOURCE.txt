@@ -1,0 +1,3 @@
+libossia 2.1.0+prism.27, built with -DOSSIA_JAVA_ONLY=1.
+Source: https://github.com/gluon/libossia/tree/c9b5f9ef1c86bffde1e10eb045bf31084e35c192
+macOS built on a Mac, Windows and Linux by GitHub Actions, all from this commit.
