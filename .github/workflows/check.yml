@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 CNRS
+# SPDX-FileContributor: Julien Bayle, PRISM <https://www.prism.cnrs.fr/>
+# Runs the last library released, without Processing, on Windows and Linux.
+name: check
+
+on:
+  push:
+    branches: ["void/**"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, ubuntu-24.04-arm]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: The library
+        run: |
+          curl -sSLO "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/ossia.zip"
+          mkdir lib && (cd lib && jar xf ../ossia.zip)
+          grep -i version lib/ossia/library.properties
+          sep=$([ "$RUNNER_OS" = Windows ] && echo ";" || echo ":")
+          jars="lib/ossia/library/ossia.jar${sep}lib/ossia/library/jna.jar"
+          mkdir classes && javac -d classes -cp "$jars" check/Check.java check/Port.java check/Fire.java
+          echo "CLASSPATH=classes${sep}$jars" >> "$GITHUB_ENV"
+      - name: Published, read and written
+        run: java Check
+      - name: One server on a port
+        if: always()
+        run: java Port
+      - name: A parameter taken away, nobody writing
+        if: always()
+        run: java Fire calm
+      - name: A parameter taken away while a client writes to it
+        if: always()
+        run: java Fire fire
