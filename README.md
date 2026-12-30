@@ -94,19 +94,22 @@ sets finely, a double click gives the first value again, `h` hides the panel.
 - What a client writes reaches the other clients, and never comes back to it.
 - A client receives the values of the addresses it asked for, and only those.
 - A parameter published as read-only cannot be written by a client.
-- Create the parameters in `setup()` and keep them: taking one away with
-  `removeParameter()` while a client writes to it may crash the sketch.
+- Two sketches at once need two pairs of ports: on a port already taken, a sketch
+  runs but publishes nothing, and the console says so.
 
 ## Tried
 
-Version 0.1.1, 29 December 2026, with Processing 4.5.8. No other library is needed.
+Version 0.1.2, 30 December 2026, with Processing 4.5.8. No other library is needed.
 
 | | |
 |---|---|
-| macOS, Apple Silicon | Circle and Faders, in Processing |
-| Linux x64 | the examples, in Processing 4.5.8 |
-| Windows x64, Linux arm64 | the library loads, publishes a parameter and receives a value; not tried in Processing |
+| macOS, Apple Silicon | Faders, in Processing; Circle, with 0.1.0 |
+| Linux x64 | the library alone; the examples in Processing, with 0.1.0 |
+| Windows x64, Linux arm64 | the library alone; not tried in Processing |
 | macOS, Intel | built, not run |
+
+*The library alone*: a parameter published, read and written, a port already taken,
+and a parameter taken away while a client writes to it.
 
 Keywords: OSCQuery, OSC, network, remote control, parameters, live.
 

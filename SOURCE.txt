@@ -1,5 +1,5 @@
-libossia 2.1.0+prism.27, built with -DOSSIA_JAVA_ONLY=1.
-Source: https://github.com/gluon/libossia/tree/c9b5f9ef1c86bffde1e10eb045bf31084e35c192
+libossia 2.1.0+prism.28, built with -DOSSIA_JAVA_ONLY=1.
+Source: https://github.com/gluon/libossia/tree/5f9a8fd0d011c540f0d3b7271432ecb1c9cb2549
 macOS built on a Mac, Windows and Linux by GitHub Actions, all from this commit.
 src/io/ossia: the Java classes of that commit, unchanged.
 reference: made from src/ by javadoc -public -sourcepath src -overview src/overview.html, without Ossia.java and SizeT*.java.
