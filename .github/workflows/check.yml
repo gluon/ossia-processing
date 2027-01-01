@@ -36,13 +36,17 @@ jobs:
           grep -i version lib/ossia/library.properties
           sep=$([ "$RUNNER_OS" = Windows ] && echo ";" || echo ":")
           jars="lib/ossia/library/ossia.jar${sep}lib/ossia/library/jna.jar"
-          mkdir classes && javac -d classes -cp "$jars" check/Check.java check/Port.java check/Fire.java
+          mkdir classes && javac -d classes -cp "$jars" check/*.java
           echo "CLASSPATH=classes${sep}$jars" >> "$GITHUB_ENV"
       - name: Published, read and written
         run: java Check
       - name: One server on a port
         if: always()
         run: java Port
+      - name: Two clients
+        if: always()
+        timeout-minutes: 2
+        run: java Pair
       - name: A parameter taken away, nobody writing
         if: always()
         run: java Fire calm

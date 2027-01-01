@@ -4,6 +4,26 @@ Every notable change of this library. Format:
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions:
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2027-01-01
+
+### Fixed
+
+- Values that a client writes in one bundle reach the other clients in one bundle, in
+  the order written. They came one by one. A parameter of several numbers (`vec2f`, a
+  list) still travels alone, and cuts the bundle.
+- A value that a client writes as JSON on the WebSocket follows the bounding mode of the
+  parameter, as over OSC. It was taken out of range.
+- On Linux, a sketch that had run for long on a busy computer could take seconds to
+  close.
+
+### Changed
+
+- A client that does not read OSC bundles no longer gets the values another client
+  writes together.
+- `OscQueryMirror` no longer asks a device for the values of a parameter that can only
+  be written: there are none to send.
+- libossia 2.1.0+prism.30.
+
 ## [0.1.2] - 2026-12-30
 
 ### Fixed

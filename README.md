@@ -91,7 +91,9 @@ sets finely, a double click gives the first value again, `h` hides the panel.
   network, is refused. Programs, and pages of this computer and of its local
   network, are answered. There is no password: every device of the network can
   change the parameters.
-- What a client writes reaches the other clients, and never comes back to it.
+- What a client writes reaches the other clients, and never comes back to it. Values
+  written in one bundle reach them in one bundle, which a parameter of several numbers
+  (`vec2f`, a list) still cuts: it travels alone.
 - A client receives the values of the addresses it asked for, and only those.
 - A parameter published as read-only cannot be written by a client.
 - Two sketches at once need two pairs of ports: on a port already taken, a sketch
@@ -99,7 +101,7 @@ sets finely, a double click gives the first value again, `h` hides the panel.
 
 ## Tried
 
-Version 0.1.2, 30 December 2026, with Processing 4.5.8. No other library is needed.
+Version 0.1.3, 1 January 2027, with Processing 4.5.8. No other library is needed.
 
 | | |
 |---|---|
@@ -109,7 +111,7 @@ Version 0.1.2, 30 December 2026, with Processing 4.5.8. No other library is need
 | macOS, Intel | built, not run |
 
 *The library alone*: a parameter published, read and written, a port already taken,
-and a parameter taken away while a client writes to it.
+two clients at once, and a parameter taken away while a client writes to it.
 
 Keywords: OSCQuery, OSC, network, remote control, parameters, live.
 
